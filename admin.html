@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | آزر</title>
+<meta name="claude:search" content="لوحة تحكم بسيطة لإدارة محتوى موقع شركة استشارات تربوية: إضافة وتعديل وحذف وترتيب الخدمات والمشاريع والأخبار والتثقيف مع رفع الصور، وإدارة حسابات الموظفين وصلاحياتهم بجدول. بألوان عنابية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3A1D1E;--brown:#8E4245;--sand:#D9907C;--cream:#FBF0EC;--line:#EED8D1;--deep:#7A3538;--ok:#2E7D5B;--f:'GE SS Two','Tajawal',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.7 var(--f)}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-weight:500;text-decoration:none;background:#fff;color:var(--ink)}
+.btn.main{background:var(--brown);color:#fff}
+.btn.line{border-color:var(--line)}
+.btn.danger{color:#A12A2A;border-color:#E9C6C6}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1px solid #E6CCC4;border-radius:12px;background:#fff;font-size:16px}
+textarea{resize:vertical;min-height:96px}
+.hint{font-size:13px;color:#7A5A58;font-weight:400}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* الدخول */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:0 60px 0 0;padding:36px 30px;display:grid;gap:18px}
+.msg{font-size:14px;padding:10px 14px;border-radius:10px;background:#FCECEC;color:#8A2323}
+.msg.ok{background:#E8F5EE;color:var(--ok)}
+
+/* اللوحة */
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .in{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--brown);color:#fff;border-color:var(--brown)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 56px minmax(0,1fr) auto;gap:14px;align-items:center}
+.row .th{width:56px;height:56px;border-radius:10px;background:var(--cream);display:grid;place-items:center;overflow:hidden}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row .t{font-weight:500;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row .s{font-size:13px;color:#7A5A58}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ord{display:grid;gap:4px}
+.ord button{width:32px;height:26px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:12px}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:#F3E3DF;color:#7A5A58}
+.badge.on{background:#E8F5EE;color:var(--ok)}
+.empty{text-align:center;padding:48px 16px;background:#fff;border:1px dashed var(--line);border-radius:14px;color:#7A5A58}
+@media(max-width:640px){.row{grid-template-columns:auto 48px minmax(0,1fr)}.row .acts{grid-column:1/-1;justify-content:stretch}.row .acts .btn{flex:1}}
+
+/* المستخدمين */
+.utable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.utable th,.utable td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.utable th{background:#FDF6F3;font-weight:500;font-size:14px;color:#5A3A3A}
+.utable tr:last-child td{border-bottom:0}
+.utable td.c,.utable th.c{text-align:center}
+.utable input[type=checkbox]{width:22px;height:22px;accent-color:var(--brown);cursor:pointer}
+.utable .who b{display:block;font-weight:500}
+.utable .who span{font-size:13px;color:#7A5A58;direction:ltr;display:inline-block}
+.uscroll{overflow-x:auto;border-radius:14px}
+.perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.perms label{display:flex;align-items:center;gap:8px;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.perms input{width:20px;height:20px;accent-color:var(--brown)}
+.temp{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:20px;background:var(--cream);border-radius:10px;padding:12px 16px;text-align:center;user-select:all}
+@media(max-width:700px){.utable .hide-sm{display:none}}
+
+/* النموذج */
+.sheet{position:fixed;inset:0;background:rgba(58,29,30,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.sheet .box{background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:26px;display:grid;gap:16px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.icons button{height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.icons button[aria-pressed=true]{border:2px solid var(--brown);background:var(--cream)}
+.pic{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pic .pv{width:120px;height:80px;border-radius:12px;background:var(--cream);overflow:hidden;display:grid;place-items:center;font-size:13px;color:#B98A84}
+.pic .pv img{width:100%;height:100%;object-fit:cover}
+.switch{display:flex;align-items:center;gap:10px;font-weight:500}
+.switch input{width:22px;height:22px;accent-color:var(--brown)}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:30;font-size:15px}
+</style>
+</head>
+<body>
+
+<!-- لا توجد إعدادات -->
+<section id="nocfg" class="login hide">
+<div style="width:min(520px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:12px">
+<img src="logo-mark.png" alt="آزر" style="height:72px;width:auto">
+<h1 style="font-size:24px;color:var(--brown)">لوحة التحكم غير مربوطة بعد</h1>
+<p>لازم تنحط بيانات Firebase في ملف <b>config.js</b> قبل ما تشتغل اللوحة.</p>
+</div>
+</section>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="login hide">
+<form id="loginForm" novalidate>
+<img src="logo-mark.png" alt="آزر" style="height:80px;width:auto;justify-self:center">
+<h1 style="font-size:24px;text-align:center;color:var(--brown)">لوحة التحكم</h1>
+<label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+<label>كلمة المرور<input id="pass" type="password" autocomplete="current-password" required></label>
+<p id="loginMsg" class="msg hide" role="alert"></p>
+<button class="btn main" type="submit" id="loginBtn">دخول</button>
+<a href="index.html" class="hint" style="text-align:center">الرجوع للموقع</a>
+</form>
+</section>
+
+<!-- تغيير كلمة المرور إجباري -->
+<section id="pwscreen" class="login hide">
+<form id="pwForm" novalidate>
+<img src="logo-mark.png" alt="آزر" style="height:72px;width:auto;justify-self:center">
+<h1 style="font-size:22px;text-align:center;color:var(--brown)">غيّر كلمة المرور</h1>
+<p class="hint" style="text-align:center;font-size:15px">هذي أول مرة تدخل. اختر كلمة مرور جديدة خاصة فيك.</p>
+<label>كلمة المرور الجديدة<input id="pw1" type="password" autocomplete="new-password" minlength="8" required><span class="hint">8 أحرف على الأقل.</span></label>
+<label>أعد كتابتها<input id="pw2" type="password" autocomplete="new-password" required></label>
+<p id="pwMsg" class="msg hide" role="alert"></p>
+<button class="btn main" type="submit" id="pwBtn">حفظ والدخول</button>
+</form>
+</section>
+
+<!-- بدون صلاحية -->
+<section id="denied" class="login hide">
+<div style="width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:14px;text-align:center">
+<img src="logo-mark.png" alt="آزر" style="height:64px;width:auto;justify-self:center">
+<h1 style="font-size:20px;color:var(--brown)">حسابك ما عنده صلاحية</h1>
+<p class="hint" style="font-size:15px">تواصل مع مدير الموقع عشان يعطيك صلاحية أو يفعّل حسابك.</p>
+<button class="btn line" type="button" id="deniedOut">خروج</button>
+</div>
+</section>
+
+<!-- اللوحة -->
+<section id="app" class="hide">
+<header class="bar"><div class="in">
+<div style="display:flex;align-items:center;gap:12px"><img src="logo-mark.png" alt="آزر" style="height:48px;width:auto"><b style="color:var(--brown)">لوحة التحكم</b></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span id="who" class="hint" style="font-size:14px"></span><a class="btn line" href="index.html" target="_blank" rel="noopener">عرض الموقع</a><button class="btn line" id="accBtn" type="button">حسابي</button><button class="btn line" id="logout" type="button">خروج</button></div>
+</div></header>
+<main class="wrap">
+<div class="tabs" role="tablist" aria-label="أقسام اللوحة" id="tabs"></div>
+<div id="contentPanel">
+<div class="head"><h2 id="secTitle" style="font-size:22px">الخدمات</h2><button class="btn main" id="addBtn" type="button">+ إضافة جديد</button></div>
+<p class="hint" style="margin:-6px 0 14px">الترتيب هنا هو نفس ترتيب الظهور في الموقع. استخدم الأسهم لتغييره.</p>
+<div class="list" id="list" aria-live="polite"></div>
+<div id="seedBox" class="hide" style="margin-top:14px;text-align:center"><button class="btn line" id="seed" type="button">إضافة الخدمات الحالية من ملف آزر (13 خدمة)</button></div>
+</div>
+<div id="usersPanel" class="hide">
+<div class="head"><h2 style="font-size:22px">المستخدمين والصلاحيات</h2><button class="btn main" id="addUser" type="button">+ إضافة موظف</button></div>
+<p class="hint" style="margin:-6px 0 14px">علّم الأقسام اللي يقدر كل موظف يضيف ويعدل فيها. التغيير ينحفظ على طول.</p>
+<div class="uscroll"><table class="utable" id="utable"></table></div>
+</div>
+</main>
+</section>
+
+<!-- نموذج الإضافة والتعديل -->
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+<form class="box" id="form" novalidate>
+<h3 id="fTitle" style="font-size:20px;color:var(--brown)">إضافة</h3>
+<label>العنوان<textarea id="f_title" rows="2" required></textarea></label>
+<div id="g_icon"><p style="font-weight:500;margin:0 0 6px">الأيقونة</p><div class="icons" id="icons"></div></div>
+<label id="g_category">نوع المشروع<input id="f_category" type="text" list="cats" placeholder="مثال: التأثيث"><datalist id="cats"></datalist></label>
+<div id="g_kind" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><label>النوع<select id="f_kind"><option value="news">خبر</option><option value="article">مقال</option></select></label><label>التاريخ<input id="f_date" type="date"></label></div>
+<label id="g_author">الكاتب (اختياري)<input id="f_author" type="text"></label>
+<label id="g_summary">الوصف المختصر<textarea id="f_summary" rows="3"></textarea><span class="hint">يظهر في البطاقة، سطر أو سطرين.</span></label>
+<label id="g_body">النص الكامل<textarea id="f_body" rows="10"></textarea><span class="hint">كل سطر جديد يصير فقرة في الموقع.</span></label>
+<label id="g_video">رابط فيديو يوتيوب (اختياري)<input id="f_video" type="url" dir="ltr" placeholder="https://youtu.be/..."><span class="hint">ارفع الفيديو على يوتيوب وحط رابطه هنا، ويظهر في الموقع بزر تشغيل.</span></label>
+<label id="g_link">رابط مقال أو ملف (اختياري)<input id="f_link" type="url" dir="ltr" placeholder="https://"></label>
+<div id="g_image">
+<p style="font-weight:500;margin:0 0 6px">الصورة</p>
+<div class="pic"><div class="pv" id="pv">بدون صورة</div>
+<div style="display:grid;gap:8px"><label class="btn line" style="display:inline-flex;cursor:pointer">اختر صورة<input id="f_file" type="file" accept="image/png,image/jpeg,image/webp" class="hide"></label><button type="button" class="btn danger" id="rmPic">حذف الصورة</button></div></div>
+</div>
+<label class="switch"><input id="f_pub" type="checkbox" checked> ظاهر في الموقع</label>
+<p id="fMsg" class="msg hide" role="alert"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+<button type="button" class="btn line" id="cancel">إلغاء</button>
+<button type="submit" class="btn main" id="save">حفظ</button>
+</div>
+</form>
+</div>
+
+<!-- تأكيد الحذف -->
+<div class="sheet hide" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
+<div class="box" style="width:min(420px,100%)">
+<h3 id="cTitle" style="font-size:20px">حذف العنصر؟</h3>
+<p id="cText" style="margin:0;color:#5A3A3A"></p>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn line" id="cNo" type="button">إلغاء</button><button class="btn main" id="cYes" type="button" style="background:#A12A2A">حذف</button></div>
+</div>
+</div>
+
+<!-- إضافة موظف -->
+<div class="sheet hide" id="userSheet" role="dialog" aria-modal="true" aria-labelledby="uTitle">
+<form class="box" id="userForm" novalidate>
+<h3 id="uTitle" style="font-size:20px;color:var(--brown)">إضافة موظف</h3>
+<label>الاسم<input id="u_name" type="text" required></label>
+<label>الإيميل<input id="u_email" type="email" dir="ltr" required></label>
+<label>كلمة مرور مؤقتة<div style="display:flex;gap:8px"><input id="u_pass" type="text" dir="ltr" minlength="8" required style="flex:1"><button type="button" class="btn line" id="genPass">توليد</button></div><span class="hint">الموظف بيغيرها أول ما يدخل.</span></label>
+<label>الدور<select id="u_role"><option value="staff">موظف</option><option value="manager">مدير (يقدر يضيف موظفين)</option></select></label>
+<div><p style="font-weight:500;margin:0 0 6px">الأقسام المسموحة</p><div class="perms" id="u_perms"></div></div>
+<p id="uMsg" class="msg hide" role="alert"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="btn line" id="uCancel">إلغاء</button><button type="submit" class="btn main" id="uSave">إنشاء الحساب</button></div>
+</form>
+</div>
+
+<!-- بيانات الدخول الجديدة -->
+<div class="sheet hide" id="tempSheet" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+<div class="box" style="width:min(460px,100%)">
+<h3 id="tTitle" style="font-size:20px;color:var(--ok)">انضاف الحساب ✓</h3>
+<p style="margin:0">أرسل هالبيانات للموظف. بيطلب منه تغيير كلمة المرور أول ما يدخل.</p>
+<div class="temp" id="tCreds"></div>
+<p class="hint">رابط الدخول: <span dir="ltr" id="tLink"></span></p>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn line" id="tCopy">نسخ</button><button type="button" class="btn main" id="tClose">تم</button></div>
+</div>
+</div>
+
+<!-- حسابي -->
+<div class="sheet hide" id="accSheet" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+<div class="box" style="width:min(480px,100%)">
+<h3 id="aTitle" style="font-size:20px;color:var(--brown)">حسابي</h3>
+<p class="hint" style="font-size:14px;margin:0">الإيميل الحالي: <span dir="ltr" id="aEmail"></span></p>
+<form id="aPassForm" novalidate style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px">
+<b>تغيير كلمة المرور</b>
+<label>كلمة المرور الحالية<input id="a_cur" type="password" autocomplete="current-password"></label>
+<label>الجديدة<input id="a_new" type="password" autocomplete="new-password" minlength="8"><span class="hint">8 أحرف على الأقل.</span></label>
+<button class="btn main" type="submit" id="aPassBtn">حفظ كلمة المرور</button>
+</form>
+<form id="aMailForm" novalidate style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px">
+<b>تغيير الإيميل</b>
+<label>الإيميل الجديد<input id="a_mail" type="email" dir="ltr"></label>
+<label>كلمة المرور الحالية<input id="a_cur2" type="password" autocomplete="current-password"></label>
+<span class="hint">بيوصلك رابط تأكيد على الإيميل الجديد، والتغيير يصير بعد ما تضغطه.</span>
+<button class="btn main" type="submit" id="aMailBtn">إرسال رابط التأكيد</button>
+</form>
+<p id="aMsg" class="msg hide" role="alert"></p>
+<div style="display:flex;justify-content:flex-end"><button type="button" class="btn line" id="aClose">إغلاق</button></div>
+</div>
+</div>
+
+<div class="toast hide" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cfg = window.AAZER_FIREBASE || {};
+  const OWNER_EMAIL = 'muha.majed@gmail.com';
+  const show = (el, on) => el.classList.toggle('hide', !on);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = (t) => { const el = $('toast'); el.textContent = t; show(el, true); clearTimeout(toast.h); toast.h = setTimeout(() => show(el, false), 2800); };
+  const ytId = (u) => { const m = String(u || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; };
+  const screens = ['nocfg', 'login', 'pwscreen', 'denied', 'app'];
+  const screen = (id) => screens.forEach((s) => show($(s), s === id));
+
+  const ICONS = {
+    pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    bulb: '<circle cx="12" cy="10" r="6"/><path d="M9 20h6M10 16v4M14 16v4"/>', chair: '<path d="M4 12h16v5H4zM6 17v3M18 17v3M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>', book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/>',
+    screen: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>', list: '<path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/>',
+    tablet: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', award: '<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+  };
+  const svg = (k, s = 24) => '<svg aria-hidden="true" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#8E4245" stroke-width="1.6">' + (ICONS[k] || ICONS.shield) + '</svg>';
+
+  const T = {
+    services: { name: 'الخدمات', one: 'خدمة', fields: ['icon'] },
+    projects: { name: 'المشاريع', one: 'مشروع', fields: ['category', 'summary', 'image', 'video'] },
+    posts: { name: 'الأخبار والمقالات', one: 'خبر أو مقال', fields: ['kind', 'author', 'summary', 'body', 'image', 'video'] },
+    edu: { name: 'التثقيف', one: 'محتوى', fields: ['summary', 'image', 'video', 'link'] }
+  };
+  const PERMS = [['services', 'الخدمات'], ['projects', 'المشاريع'], ['posts', 'الأخبار والمقالات'], ['edu', 'التثقيف'], ['users', 'المستخدمين']];
+  const ROLE = { owner: 'المالك', manager: 'مدير', staff: 'موظف' };
+  const SEED = [
+    ['تقديم الاستشارات في التوجه العام للمشروع والتخطيط الاستراتيجي', 'pulse'],
+    ['تقديم ومطابقة معايير واشتراطات الصحة والسلامة في المخططات الهندسية ومباني الطفولة المعتمدة محلياً وعالمياً من أهم منظمات الطفولة', 'shield'],
+    ['تقديم وصف لمواد/أدوات يمكن إضافتها لمرحلة التشطيب للمبنى والتي تسهم في تطور الطفل ونموه، بناءً على أبحاث الدماغ الحديثة', 'bulb'],
+    ['تأثيث البيئة الداخلية والخارجية وفق معايير ومواصفات محلية وعالمية معتمدة', 'chair'],
+    ['مراجعة الهياكل والأدلة التنظيمية', 'doc'],
+    ['اختيار المناهج والبرامج التعليمية المناسبة ومواءمتها للبيئة المحلية', 'book'],
+    ['استقطاب واختيار الكفاءات المؤهلة في جميع التخصصات لمراكز الطفولة', 'people'],
+    ['تقديم التدريبات التأسيسية وورش العمل المتخصصة لمواضيع ملحة ومواكبة للمستجدات في مجال الطفولة', 'screen'],
+    ['تصميم التدريبات وورش العمل الخاصة لتتناسب واحتياجات المشروع', 'list'],
+    ['دعم المدارس بأنظمة ومنصات إلكترونية تعليمية وإدارية مخصصة لمدارس الطفولة المبكرة', 'tablet'],
+    ['دعم ومساندة مدارس الطفولة المبكرة للحصول على شهادات الاعتماد العالمية', 'award'],
+    ['خدمات ما بعد التشغيل (ضبط الجودة)', 'chart'],
+    ['تقديم الدعم للمستثمر الأجنبي', 'globe']
+  ];
+
+  if (!cfg.apiKey || !cfg.projectId || !window.firebase) { screen('nocfg'); return; }
+  firebase.initializeApp(cfg);
+  const auth = firebase.auth();
+  const fs = firebase.firestore();
+
+  let me = null, tab = null, rows = [], editing = null, pickedIcon = 'shield', newImage = null, removePic = false;
+  const isOwner = () => me && me.role === 'owner';
+  const can = (p) => me && me.active !== false && (me.role === 'owner' || (me.perms && me.perms[p] === true));
+
+  // الدخول والتحقق من الصلاحية
+  auth.onAuthStateChanged(async (u) => {
+    if (!u) { me = null; screen('login'); return; }
+    try {
+      const ref = fs.collection('staff').doc(u.uid);
+      let snap = await ref.get();
+      if (!snap.exists && (u.email || '').toLowerCase() === OWNER_EMAIL) {
+        await ref.set({ name: 'المالك', email: u.email, role: 'owner', active: true, mustChange: false, perms: { services: true, projects: true, posts: true, edu: true, users: true } });
+        snap = await ref.get();
+      }
+      if (!snap.exists || snap.data().active === false) { screen('denied'); return; }
+      me = Object.assign({ uid: u.uid }, snap.data());
+      if (me.mustChange) { screen('pwscreen'); $('pw1').focus(); return; }
+      enterApp();
+    } catch (err) { screen('denied'); }
+  });
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('loginMsg'); show(m, false); $('loginBtn').disabled = true;
+    try { await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value); $('pass').value = ''; }
+    catch (err) { m.textContent = 'البريد أو كلمة المرور غير صحيحة.'; show(m, true); }
+    finally { $('loginBtn').disabled = false; }
+  });
+  const out = () => auth.signOut().then(() => location.reload());
+  $('logout').addEventListener('click', out);
+  $('deniedOut').addEventListener('click', out);
+
+  // تغيير كلمة المرور الإجباري
+  $('pwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('pwMsg'); show(m, false);
+    const a = $('pw1').value, b = $('pw2').value;
+    if (a.length < 8) { m.textContent = 'كلمة المرور لازم تكون 8 أحرف أو أكثر.'; show(m, true); return; }
+    if (a !== b) { m.textContent = 'الكلمتين مو متطابقتين.'; show(m, true); return; }
+    $('pwBtn').disabled = true;
+    try {
+      await auth.currentUser.updatePassword(a);
+      await fs.collection('staff').doc(me.uid).update({ mustChange: false });
+      me.mustChange = false; $('pw1').value = $('pw2').value = '';
+      toast('انحفظت كلمة المرور'); enterApp();
+    } catch (err) {
+      m.textContent = err && err.code === 'auth/requires-recent-login' ? 'سجّل خروج وادخل مرة ثانية، وبعدها غيّر كلمة المرور.' : 'ما انحفظت. جرب كلمة مرور أقوى.'; show(m, true);
+    } finally { $('pwBtn').disabled = false; }
+  });
+
+  // اللوحة والتبويبات حسب الصلاحية
+  function enterApp() {
+    screen('app');
+    $('who').textContent = (me.name || '') + ' · ' + (ROLE[me.role] || '');
+    const tabs = Object.keys(T).filter(can).map((k) => [k, T[k].name]);
+    if (can('users')) tabs.push(['users', 'المستخدمين']);
+    if (!tabs.length) { screen('denied'); return; }
+    $('tabs').innerHTML = tabs.map(([k, n], i) => '<button role="tab" data-t="' + k + '" aria-selected="' + (i === 0) + '">' + esc(n) + '</button>').join('');
+    pick(tabs[0][0]);
+  }
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) pick(b.dataset.t); });
+  function pick(t) {
+    tab = t;
+    $('tabs').querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-selected', x.dataset.t === t));
+    show($('contentPanel'), t !== 'users'); show($('usersPanel'), t === 'users');
+    if (t === 'users') loadUsers(); else { $('secTitle').textContent = T[t].name; load(); }
+  }
+
+  // المحتوى
+  async function load() {
+    $('list').innerHTML = '<div class="empty">جاري التحميل…</div>'; show($('seedBox'), false);
+    try {
+      const snap = await fs.collection(tab).get();
+      rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+      render();
+    } catch (err) { $('list').innerHTML = '<div class="empty">ما قدرنا نجيب المحتوى. حدّث الصفحة.</div>'; }
+  }
+  function render() {
+    show($('seedBox'), tab === 'services' && !rows.length);
+    if (!rows.length) { $('list').innerHTML = '<div class="empty">ما فيه ' + T[tab].name + ' للحين. اضغط «إضافة جديد».</div>'; return; }
+    $('list').innerHTML = rows.map((r, i) => {
+      const yt = ytId(r.video);
+      const pic = r.image || (yt ? 'https://i.ytimg.com/vi/' + yt + '/default.jpg' : '');
+      const th = tab === 'services' ? svg(r.icon, 26) : (pic ? '<img src="' + esc(pic) + '" alt="">' : svg('book', 22));
+      const sub = [r.kind ? (r.kind === 'article' ? 'مقال' : 'خبر') : '', r.date, r.category, r.summary].filter(Boolean).join(' · ');
+      return '<div class="row">' +
+        '<div class="ord"><button type="button" data-a="up" data-i="' + i + '" aria-label="تحريك لفوق"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="down" data-i="' + i + '" aria-label="تحريك لتحت"' + (i === rows.length - 1 ? ' disabled' : '') + '>▼</button></div>' +
+        '<div class="th">' + th + '</div>' +
+        '<div><div class="t">' + esc(r.title) + '</div><div class="s"><span class="badge' + (r.published !== false ? ' on' : '') + '">' + (r.published !== false ? 'ظاهر' : 'مخفي') + '</span>' + (yt ? ' <span class="badge">فيديو</span>' : '') + ' ' + esc(sub).slice(0, 90) + '</div></div>' +
+        '<div class="acts"><button class="btn line" type="button" data-a="edit" data-i="' + i + '">تعديل</button><button class="btn danger" type="button" data-a="del" data-i="' + i + '">حذف</button></div>' +
+        '</div>';
+    }).join('');
+  }
+  $('list').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const i = +b.dataset.i, a = b.dataset.a;
+    if (a === 'edit') openForm(rows[i]);
+    if (a === 'del') askDelete(rows[i]);
+    if (a === 'up' || a === 'down') {
+      const j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= rows.length) return;
+      [rows[i], rows[j]] = [rows[j], rows[i]];
+      render();
+      const batch = fs.batch();
+      rows.forEach((r, k) => { if (r.sort !== k + 1) { r.sort = k + 1; batch.update(fs.collection(tab).doc(r.id), { sort: k + 1 }); } });
+      try { await batch.commit(); toast('انحفظ الترتيب'); } catch (err) { toast('ما انحفظ الترتيب'); load(); }
+    }
+  });
+  $('seed').addEventListener('click', async () => {
+    $('seed').disabled = true;
+    try {
+      const batch = fs.batch();
+      SEED.forEach(([title, icon], k) => batch.set(fs.collection('services').doc(), { title, icon, sort: k + 1, published: true }));
+      await batch.commit(); toast('انضافت الخدمات'); load();
+    } catch (err) { toast('ما انضافت، جرب مرة ثانية'); }
+    finally { $('seed').disabled = false; }
+  });
+
+  // ضغط الصورة
+  const compress = (file) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight, max = 1400, q = 0.8, outUrl = '';
+      for (let tries = 0; tries < 8; tries++) {
+        const s = Math.min(1, max / Math.max(w, h));
+        const c = document.createElement('canvas');
+        c.width = Math.round(w * s); c.height = Math.round(h * s);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        outUrl = c.toDataURL('image/jpeg', q);
+        if (outUrl.length < 650000) break;
+        if (q > 0.6) q -= 0.1; else max = Math.round(max * 0.8);
+      }
+      URL.revokeObjectURL(img.src);
+      outUrl.length < 900000 ? resolve(outUrl) : reject(new Error('big'));
+    };
+    img.onerror = () => reject(new Error('bad'));
+    img.src = URL.createObjectURL(file);
+  });
+
+  // نموذج المحتوى
+  $('icons').innerHTML = Object.keys(ICONS).map((k) => '<button type="button" data-k="' + k + '" aria-label="' + k + '" aria-pressed="false">' + svg(k) + '</button>').join('');
+  $('icons').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickedIcon = b.dataset.k; markIcon(); });
+  const markIcon = () => $('icons').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === pickedIcon));
+  const setPv = (url) => { $('pv').innerHTML = url ? '<img src="' + esc(url) + '" alt="">' : 'بدون صورة'; show($('rmPic'), !!url); };
+  const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  function openForm(r) {
+    editing = r || null; newImage = null; removePic = false;
+    const f = T[tab].fields;
+    $('fTitle').textContent = (r ? 'تعديل ' : 'إضافة ') + T[tab].one;
+    $('f_title').value = r ? r.title || '' : '';
+    $('f_category').value = r ? r.category || '' : '';
+    $('f_summary').value = r ? r.summary || '' : '';
+    $('f_link').value = r ? r.link || '' : '';
+    $('f_video').value = r ? r.video || '' : '';
+    $('f_kind').value = r && r.kind === 'article' ? 'article' : 'news';
+    $('f_date').value = r && r.date ? r.date : today();
+    $('f_author').value = r ? r.author || '' : '';
+    $('f_body').value = r ? r.body || '' : '';
+    $('f_pub').checked = r ? r.published !== false : true;
+    $('f_file').value = '';
+    pickedIcon = r ? r.icon || 'shield' : 'shield'; markIcon();
+    setPv(r ? r.image || '' : '');
+    show($('g_icon'), f.includes('icon')); show($('g_category'), f.includes('category'));
+    show($('g_summary'), f.includes('summary')); show($('g_link'), f.includes('link'));
+    show($('g_kind'), f.includes('kind')); show($('g_author'), f.includes('author')); show($('g_body'), f.includes('body'));
+    show($('g_video'), f.includes('video')); show($('g_image'), f.includes('image'));
+    $('cats').innerHTML = [...new Set(rows.map((x) => x.category).filter(Boolean))].map((c) => '<option value="' + esc(c) + '">').join('');
+    show($('fMsg'), false); show($('sheet'), true); $('f_title').focus();
+  }
+  const closeForm = () => show($('sheet'), false);
+  $('addBtn').addEventListener('click', () => openForm(null));
+  $('cancel').addEventListener('click', closeForm);
+  $('f_file').addEventListener('change', async () => {
+    const file = $('f_file').files[0]; if (!file) return;
+    $('pv').textContent = 'جاري التجهيز…';
+    try { newImage = await compress(file); removePic = false; setPv(newImage); }
+    catch (err) { newImage = null; setPv(editing ? editing.image || '' : ''); toast('ما قدرنا نستخدم هالصورة، جرب صورة ثانية'); }
+    $('f_file').value = '';
+  });
+  $('rmPic').addEventListener('click', () => { newImage = null; removePic = true; setPv(''); });
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('fMsg'); show(m, false);
+    const title = $('f_title').value.trim();
+    if (!title) { m.textContent = 'اكتب العنوان.'; show(m, true); return; }
+    const f = T[tab].fields;
+    const link = $('f_link').value.trim(), video = $('f_video').value.trim();
+    if (f.includes('link') && link && !/^https:\/\//i.test(link)) { m.textContent = 'الرابط لازم يبدأ بـ https://'; show(m, true); return; }
+    if (f.includes('video') && video && !ytId(video)) { m.textContent = 'رابط الفيديو لازم يكون رابط يوتيوب.'; show(m, true); return; }
+    $('save').disabled = true; $('save').textContent = 'جاري الحفظ…';
+    try {
+      const rec = { title, published: $('f_pub').checked };
+      if (f.includes('icon')) rec.icon = pickedIcon;
+      if (f.includes('category')) rec.category = $('f_category').value.trim();
+      if (f.includes('summary')) rec.summary = $('f_summary').value.trim();
+      if (f.includes('link')) rec.link = link;
+      if (f.includes('video')) rec.video = video;
+      if (f.includes('kind')) { rec.kind = $('f_kind').value; rec.date = $('f_date').value; }
+      if (f.includes('author')) rec.author = $('f_author').value.trim();
+      if (f.includes('body')) rec.body = $('f_body').value.trim();
+      if (f.includes('image')) { if (newImage) rec.image = newImage; else if (removePic) rec.image = ''; }
+      if (editing) await fs.collection(tab).doc(editing.id).update(rec);
+      else {
+        rec.sort = tab === 'posts'
+          ? (rows.length ? Math.min(...rows.map((r) => r.sort || 0)) - 1 : 1)
+          : (rows.length ? Math.max(...rows.map((r) => r.sort || 0)) + 1 : 1);
+        await fs.collection(tab).add(rec);
+      }
+      closeForm(); toast('تم الحفظ'); load();
+    } catch (err) {
+      m.textContent = err && err.code === 'permission-denied' ? 'ما عندك صلاحية على هذا القسم.' : 'ما انحفظ. تأكد من الاتصال وجرب مرة ثانية.'; show(m, true);
+    } finally { $('save').disabled = false; $('save').textContent = 'حفظ'; }
+  });
+
+  // الحذف
+  let toDelete = null;
+  function askDelete(r) { toDelete = r; $('cText').textContent = '«' + String(r.title || '').slice(0, 80) + '» بينحذف من الموقع نهائياً.'; show($('confirm'), true); $('cNo').focus(); }
+  $('cNo').addEventListener('click', () => show($('confirm'), false));
+  $('cYes').addEventListener('click', async () => {
+    if (!toDelete) return;
+    try { await fs.collection(tab).doc(toDelete.id).delete(); toast('تم الحذف'); load(); }
+    catch (err) { toast('ما انحذف، جرب مرة ثانية'); }
+    finally { show($('confirm'), false); }
+  });
+
+  // المستخدمين والصلاحيات
+  let users = [];
+  async function loadUsers() {
+    $('utable').innerHTML = '<tr><td class="c">جاري التحميل…</td></tr>';
+    try {
+      const snap = await fs.collection('staff').get();
+      users = snap.docs.map((d) => Object.assign({ uid: d.id }, d.data()))
+        .sort((a, b) => (a.role === 'owner' ? -1 : b.role === 'owner' ? 1 : String(a.name).localeCompare(String(b.name), 'ar')));
+      renderUsers();
+    } catch (err) { $('utable').innerHTML = '<tr><td class="c">ما قدرنا نجيب المستخدمين.</td></tr>'; }
+  }
+  function renderUsers() {
+    const head = '<tr><th>الموظف</th><th class="hide-sm">الدور</th>' + PERMS.map(([, n]) => '<th class="c">' + n + '</th>').join('') + '<th class="c">مفعّل</th><th></th></tr>';
+    const body = users.map((u, i) => {
+      const locked = u.role === 'owner' || u.uid === me.uid || (u.role === 'manager' && !isOwner());
+      const cb = (k) => '<td class="c"><input type="checkbox" data-u="' + i + '" data-p="' + k + '" aria-label="' + esc((u.name || u.email) + ' - ' + k) + '"' + ((u.role === 'owner' || (u.perms && u.perms[k])) ? ' checked' : '') + (locked ? ' disabled' : '') + '></td>';
+      const roleCell = (isOwner() && u.role !== 'owner')
+        ? '<select data-role="' + i + '" style="padding:6px 8px;border-radius:8px"><option value="staff"' + (u.role === 'staff' ? ' selected' : '') + '>موظف</option><option value="manager"' + (u.role === 'manager' ? ' selected' : '') + '>مدير</option></select>'
+        : esc(ROLE[u.role] || '');
+      return '<tr><td class="who"><b>' + esc(u.name || '—') + (u.mustChange ? ' <span class="badge">لم يغيّر كلمة المرور</span>' : '') + '</b><span>' + esc(u.email) + '</span></td>' +
+        '<td class="hide-sm">' + roleCell + '</td>' + PERMS.map(([k]) => cb(k)).join('') +
+        '<td class="c"><input type="checkbox" data-act="' + i + '" aria-label="مفعّل"' + (u.active !== false ? ' checked' : '') + (locked ? ' disabled' : '') + '></td>' +
+        '<td>' + (u.role === 'owner' ? '' : '<button class="btn line" type="button" data-reset="' + i + '" style="min-height:38px;padding:0 14px;font-size:14px">إعادة تعيين كلمة المرور</button>') + '</td></tr>';
+    }).join('');
+    $('utable').innerHTML = head + body;
+  }
+  $('utable').addEventListener('change', async (e) => {
+    const t = e.target; let u, upd;
+    if (t.dataset.p) { u = users[+t.dataset.u]; upd = { ['perms.' + t.dataset.p]: t.checked }; }
+    else if (t.dataset.act) { u = users[+t.dataset.act]; upd = { active: t.checked }; }
+    else if (t.dataset.role) { u = users[+t.dataset.role]; upd = { role: t.value }; }
+    else return;
+    try { await fs.collection('staff').doc(u.uid).update(upd); toast('انحفظ'); loadUsers(); }
+    catch (err) { toast('ما انحفظ، ما عندك صلاحية'); loadUsers(); }
+  });
+  $('utable').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-reset]'); if (!b) return;
+    const u = users[+b.dataset.reset];
+    try { await auth.sendPasswordResetEmail(u.email); toast('انرسل رابط تعيين كلمة المرور إلى ' + u.email); }
+    catch (err) { toast('ما انرسل الرابط، جرب مرة ثانية'); }
+  });
+
+  // إضافة موظف
+  const genPass = () => { const c = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; const a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, (n) => c[n % c.length]).join(''); };
+  $('u_perms').innerHTML = PERMS.map(([k, n]) => '<label><input type="checkbox" value="' + k + '"> ' + n + '</label>').join('');
+  $('addUser').addEventListener('click', () => {
+    $('userForm').reset(); $('u_pass').value = genPass(); show($('uMsg'), false);
+    $('u_role').querySelector('[value=manager]').disabled = !isOwner();
+    show($('userSheet'), true); $('u_name').focus();
+  });
+  $('genPass').addEventListener('click', () => { $('u_pass').value = genPass(); });
+  $('uCancel').addEventListener('click', () => show($('userSheet'), false));
+  let second = null;
+  $('userForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('uMsg'); show(m, false);
+    const name = $('u_name').value.trim(), email = $('u_email').value.trim().toLowerCase(), pass = $('u_pass').value.trim();
+    const role = isOwner() ? $('u_role').value : 'staff';
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'اكتب الاسم وإيميل صحيح.'; show(m, true); return; }
+    if (pass.length < 8) { m.textContent = 'كلمة المرور المؤقتة لازم 8 أحرف أو أكثر.'; show(m, true); return; }
+    const perms = {}; PERMS.forEach(([k]) => { perms[k] = !!$('u_perms').querySelector('[value=' + k + ']').checked; });
+    if (role === 'manager') perms.users = true;
+    $('uSave').disabled = true; $('uSave').textContent = 'جاري الإنشاء…';
+    try {
+      second = second || firebase.initializeApp(cfg, 'second');
+      const cred = await second.auth().createUserWithEmailAndPassword(email, pass);
+      const uid = cred.user.uid;
+      await second.auth().signOut();
+      await fs.collection('staff').doc(uid).set({ name, email, role, active: true, mustChange: true, perms, createdBy: me.uid });
+      show($('userSheet'), false);
+      $('tCreds').textContent = email + '\n' + pass;
+      $('tCreds').style.whiteSpace = 'pre-line';
+      $('tLink').textContent = location.origin + location.pathname;
+      show($('tempSheet'), true);
+      loadUsers();
+    } catch (err) {
+      const c = err && err.code;
+      m.textContent = c === 'auth/email-already-in-use' ? 'هذا الإيميل عنده حساب من قبل.' : c === 'auth/weak-password' ? 'كلمة المرور ضعيفة، اضغط توليد.' : c === 'permission-denied' ? 'ما عندك صلاحية تضيف موظفين.' : 'ما انضاف الحساب، جرب مرة ثانية.';
+      show(m, true);
+    } finally { $('uSave').disabled = false; $('uSave').textContent = 'إنشاء الحساب'; }
+  });
+  $('tClose').addEventListener('click', () => show($('tempSheet'), false));
+  $('tCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('رابط الدخول: ' + $('tLink').textContent + '\n' + $('tCreds').textContent); toast('انسخت'); }
+    catch (err) { toast('ما قدرنا ننسخ، انسخها يدوي'); }
+  });
+
+  // حسابي
+  $('accBtn').addEventListener('click', () => { $('aEmail').textContent = auth.currentUser.email; ['a_cur', 'a_new', 'a_mail', 'a_cur2'].forEach((id) => ($(id).value = '')); show($('aMsg'), false); show($('accSheet'), true); });
+  $('aClose').addEventListener('click', () => show($('accSheet'), false));
+  const reauth = (p) => auth.currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(auth.currentUser.email, p));
+  const aMsg = (t, ok) => { const m = $('aMsg'); m.textContent = t; m.classList.toggle('ok', !!ok); show(m, true); };
+  $('aPassForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cur = $('a_cur').value, nw = $('a_new').value;
+    if (nw.length < 8) return aMsg('كلمة المرور الجديدة لازم 8 أحرف أو أكثر.');
+    $('aPassBtn').disabled = true;
+    try { await reauth(cur); await auth.currentUser.updatePassword(nw); $('a_cur').value = $('a_new').value = ''; aMsg('تغيرت كلمة المرور.', true); }
+    catch (err) { aMsg(err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') ? 'كلمة المرور الحالية غلط.' : 'ما تغيرت، جرب مرة ثانية.'); }
+    finally { $('aPassBtn').disabled = false; }
+  });
+  $('aMailForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const mail = $('a_mail').value.trim().toLowerCase(), cur = $('a_cur2').value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return aMsg('اكتب إيميل صحيح.');
+    $('aMailBtn').disabled = true;
+    try {
+      await reauth(cur);
+      await auth.currentUser.verifyBeforeUpdateEmail(mail);
+      await fs.collection('staff').doc(me.uid).update({ email: mail });
+      aMsg('انرسل رابط التأكيد إلى ' + mail + '. افتحه عشان يتغير الإيميل.', true);
+    } catch (err) {
+      aMsg(err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') ? 'كلمة المرور الحالية غلط.' : err && err.code === 'auth/email-already-in-use' ? 'هذا الإيميل مستخدم.' : 'ما انرسل الرابط، جرب مرة ثانية.');
+    } finally { $('aMailBtn').disabled = false; }
+  });
+
+  // إغلاق النوافذ
+  ['sheet', 'userSheet', 'accSheet', 'tempSheet'].forEach((id) => $(id).addEventListener('click', (e) => { if (e.target === $(id)) show($(id), false); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ['sheet', 'confirm', 'userSheet', 'accSheet', 'tempSheet'].forEach((id) => show($(id), false)); });
+})();
+</script>
+</body>
+</html>
