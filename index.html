@@ -48,7 +48,7 @@ a{color:var(--brown)}
 <div class="wrap">
 <a href="#top" aria-label="آزر للاستشارات التربوية والتعليمية، الصفحة الرئيسية"><img src="logo-mark.png" alt="آزر" style="height:64px;width:auto;display:block"></a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#projects">مشاريعنا</a><a href="news.html">الأخبار والمقالات</a><a href="#edu">تثقيف</a><a href="#muazara">مؤازرة</a><a href="#contact">تواصل معنا</a>
+<a href="#about" data-t="about">من نحن</a><a href="#services" data-t="services">خدماتنا</a><a href="#projects" data-t="projects">مشاريعنا</a><a href="news.html" data-t="news">الأخبار والمقالات</a><a href="#edu" data-t="edu">تثقيف</a><a href="#muazara" data-t="muazara">مؤازرة</a><a href="#contact" data-t="contact">تواصل معنا</a>
 </nav>
 <a class="btn cta" href="#contact" style="background:var(--brown);color:#fff">تواصل معنا</a>
 </div>
@@ -76,7 +76,7 @@ a{color:var(--brown)}
 <section class="wrap hero">
 <div style="display:flex;flex-direction:column;gap:24px">
 <p class="kicker">Early Years Education Consultancy</p>
-<h1>الذراع الإبداعية والمبتكرة <span>للحلول الاستشارية والخدمات التشغيلية</span> لمشاريع الطفولة المبكرة</h1>
+<h1><span data-t="hero1" style="color:inherit">الذراع الإبداعية والمبتكرة</span> <span data-t="hero2">للحلول الاستشارية والخدمات التشغيلية</span> <span data-t="hero3" style="color:inherit">لمشاريع الطفولة المبكرة</span></h1>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <a class="btn" href="#contact" style="background:var(--brown);color:#fff">تواصل معنا</a>
 <a class="btn" href="#services" style="border-color:var(--brown);color:var(--brown)">خدماتنا</a>
@@ -94,7 +94,7 @@ a{color:var(--brown)}
 .quote p{font-size:clamp(26px,3.2vw,40px);font-weight:500;line-height:1.4;padding-block:clamp(40px,6vw,72px)}
 </style>
 <section class="quote" aria-label="شعارنا">
-<div class="wrap"><p>“لأننا نؤمن بأن أطفالنا يستحقون الأفضل”</p></div>
+<div class="wrap"><p data-t="quote">“لأننا نؤمن بأن أطفالنا يستحقون الأفضل”</p></div>
 </section>
 
 <style>
@@ -110,17 +110,17 @@ a{color:var(--brown)}
 <div class="wrap about">
 <div style="display:flex;flex-direction:column;gap:22px">
 <img src="logo-full.png" alt="آزر للاستشارات التربوية والتعليمية" style="width:200px;height:auto">
-<h2 class="h2">من نحن</h2>
+<h2 class="h2" data-t="about">من نحن</h2>
 <p>شركة وطنية متخصصة في الاستشارات والخدمات التشغيلية التربوية والتعليمية لمشاريع مرحلة الطفولة المبكرة، تديرها مجموعة من المستشارات حاملات شهادات استشارية معتمدة ذوات خبرة لأكثر من 60 عاماً مجتمعة.</p>
 <p>تقدم آزر باقة من الخدمات المتكاملة تتناسب واحتياجات مشاريع الطفولة المبكرة، تتماشى مع المعايير والاشتراطات العالمية.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:28px">
 <div class="vm">
-<div><h3>رؤيتنا</h3><p>تحقيق الريادة النوعية في تقديم الخدمات الاستشارية والتشغيلية التربوية والتعليمية للطفولة المبكرة في المملكة العربية السعودية.</p></div>
-<div><h3>رسالتنا</h3><p>تقديم خدمات استشارية وتشغيلية متكاملة ذات جودة تستند على أحدث المعايير العالمية المعتمدة والبحوث في مجال الطفولة المبكرة.</p></div>
+<div><h3 data-t="vision">رؤيتنا</h3><p>تحقيق الريادة النوعية في تقديم الخدمات الاستشارية والتشغيلية التربوية والتعليمية للطفولة المبكرة في المملكة العربية السعودية.</p></div>
+<div><h3 data-t="mission">رسالتنا</h3><p>تقديم خدمات استشارية وتشغيلية متكاملة ذات جودة تستند على أحدث المعايير العالمية المعتمدة والبحوث في مجال الطفولة المبكرة.</p></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
-<h3 style="font-size:24px;color:var(--brown)">القيم</h3>
+<h3 style="font-size:24px;color:var(--brown)" data-t="values">القيم</h3>
 <div class="values"><span>الاحترافية</span><span>التعاون</span><span>الالتزام</span><span>النزاهة</span><span>الجودة</span></div>
 </div>
 </div>
@@ -155,7 +155,7 @@ a{color:var(--brown)}
 </style>
 <section id="services" class="band">
 <div class="wrap">
-<h2 class="h2">خدماتنا</h2>
+<h2 class="h2" data-t="services">خدماتنا</h2>
 <div class="grid">
 <article class="svc"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E4245" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><p>تقديم الاستشارات في التوجه العام للمشروع والتخطيط الاستراتيجي</p></article>
 <article class="svc"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E4245" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p>تقديم ومطابقة معايير واشتراطات الصحة والسلامة في المخططات الهندسية ومباني الطفولة المعتمدة محلياً وعالمياً من أهم منظمات الطفولة</p></article>
@@ -187,7 +187,7 @@ a{color:var(--brown)}
 </style>
 <section id="details" class="band">
 <div class="wrap">
-<h2 class="h2">تفاصيل الخدمات الاستشارية</h2>
+<h2 class="h2" data-t="details">تفاصيل الخدمات الاستشارية</h2>
 <div class="det">
 <div class="dc"><h3>تقديم ومطابقة معايير واشتراطات الصحة والسلامة في المخططات الهندسية ومباني الطفولة المعتمدة محلياً وعالمياً من أهم منظمات الطفولة</h3>
 <ul><li>عرض وشرح آلية تطبيق الاشتراطات والمواصفات من خلال عقد اجتماعات مع المهندسين وأصحاب القرار</li><li>متابعة سير تنفيذ العمل</li></ul></div>
@@ -235,7 +235,7 @@ a{color:var(--brown)}
 </style>
 <section id="projects" class="band">
 <div class="wrap">
-<div class="pjhead"><h2 class="h2">مشاريعنا</h2><a class="btn" href="projects.html" style="border-color:var(--brown);color:var(--brown)">كل المشاريع</a></div>
+<div class="pjhead"><h2 class="h2" data-t="projects">مشاريعنا</h2><a class="btn" href="projects.html" style="border-color:var(--brown);color:var(--brown)">كل المشاريع</a></div>
 <div class="pj">
 <article class="pjc"><div class="ph">صورة المشروع</div><div class="bd"><small>[نوع الخدمة]</small><h3>[اسم المشروع]</h3></div></article>
 <article class="pjc"><div class="ph">صورة المشروع</div><div class="bd"><small>[نوع الخدمة]</small><h3>[اسم المشروع]</h3></div></article>
@@ -245,7 +245,7 @@ a{color:var(--brown)}
 </section>
 
 <section id="orgs" class="band" style="padding-block:clamp(40px,6vw,72px)">
-<div class="wrap" style="text-align:center"><h2 class="h2" style="font-size:clamp(24px,2.6vw,32px)">المنظمات والجهات</h2></div>
+<div class="wrap" style="text-align:center"><h2 class="h2" style="font-size:clamp(24px,2.6vw,32px)" data-t="orgs">المنظمات والجهات</h2></div>
 <div class="mq" dir="ltr">
 <ul class="mq-track"><li><img src="moe.png" alt="وزارة التعليم" loading="lazy"></li><li><img src="hrsd.png" alt="وزارة الموارد البشرية والتنمية الاجتماعية" loading="lazy"></li><li><img src="naeyc.png" alt="NAEYC" loading="lazy"></li><li><img src="gsa.png" alt="GSA" loading="lazy"></li><li><img src="cda.png" alt="CDA" loading="lazy"></li><li><img src="tatweer.png" alt="شركة تطوير للمباني" loading="lazy"></li><li aria-hidden="true"><img src="moe.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="hrsd.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="naeyc.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="gsa.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="cda.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="tatweer.png" alt="" loading="lazy"></li><li><img src="moe.png" alt="وزارة التعليم" loading="lazy"></li><li><img src="hrsd.png" alt="وزارة الموارد البشرية والتنمية الاجتماعية" loading="lazy"></li><li><img src="naeyc.png" alt="NAEYC" loading="lazy"></li><li><img src="gsa.png" alt="GSA" loading="lazy"></li><li><img src="cda.png" alt="CDA" loading="lazy"></li><li><img src="tatweer.png" alt="شركة تطوير للمباني" loading="lazy"></li><li aria-hidden="true"><img src="moe.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="hrsd.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="naeyc.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="gsa.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="cda.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="tatweer.png" alt="" loading="lazy"></li></ul>
 </div>
@@ -259,7 +259,7 @@ a{color:var(--brown)}
 </style>
 <section id="edu" class="band">
 <div class="wrap">
-<h2 class="h2">تثقيف</h2>
+<h2 class="h2" data-t="edu">تثقيف</h2>
 <div class="edu">
 <article class="educ"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E4245" stroke-width="1.6"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><h3>[عنوان المحتوى]</h3><p>[وصف قصير]</p></article>
 <article class="educ"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8E4245" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg></span><h3>[عنوان المحتوى]</h3><p>[وصف قصير]</p></article>
@@ -278,13 +278,18 @@ a{color:var(--brown)}
 .part{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:140px 140px 0 0;padding:60px 26px 28px;display:flex;flex-direction:column;gap:14px}
 .part small{font-size:14px;opacity:.85;text-align:center}
 .part h3{font-size:26px;text-align:center}
+.mzl{margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.35)}
+.mzl .pjhead h3{font-size:clamp(24px,2.6vw,32px)}
+.mzl .pjc{color:var(--ink)}
+.mzl .pjc p{font-size:15px;color:#5A3A3A;line-height:1.8}
+.mzl .pjc a{color:inherit;text-decoration:none}
 @media(max-width:820px){.mz{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="muazara" class="band">
 <div class="wrap mz">
 <div style="display:flex;flex-direction:column;gap:22px">
 <p style="font-size:15px;opacity:.9">العرض التقديمي للصندوق</p>
-<h2 style="font-size:clamp(30px,3.4vw,44px)">صندوق (مؤازرة)</h2>
+<h2 style="font-size:clamp(30px,3.4vw,44px)" data-t="muazara_title">صندوق (مؤازرة)</h2>
 <p>صندوق (مؤازرة) هو أحد الحلول الفاعلة لتمكين المستثمر في مشاريع مراكز الضيافة والحضانات والروضات، فهو يقدم خارطة طريق استشارية متكاملة ومختصة لدعم المستثمرات في مجال الطفولة المبكرة، تمكنهم من التسريع بالبدء بالمشروع على النهج التربوي السليم لتحقيق الجودة التي تجعل أطفالنا (مستعدون للمستقبل)، ويضمن النجاح والاستدامة لهذا المشروع.</p>
 <h3 style="font-size:22px;margin-top:6px">نقاط القوة</h3>
 <ul>
@@ -305,6 +310,10 @@ a{color:var(--brown)}
 </div>
 </div>
 </div>
+<div class="wrap mzl" id="mzList" hidden>
+<div class="pjhead"><h3 data-t="muazara_items">محتوى مؤازرة</h3><a class="btn" href="muazara.html" style="border-color:#fff;color:#fff">كل المحتوى</a></div>
+<div class="pj" data-cms-home="muazara"></div>
+</div>
 </section>
 
 <style>
@@ -323,11 +332,11 @@ input,select,textarea{font:300 16px var(--f);padding:12px 14px;border:1px solid 
 <section id="contact" class="band">
 <div class="wrap ct">
 <div style="display:flex;flex-direction:column;gap:22px">
-<h2 class="h2">تواصل معنا</h2>
+<h2 class="h2" data-t="contact">تواصل معنا</h2>
 <div class="info">
-<div><span>M</span><a href="https://wa.me/966531660925" dir="ltr">+966 53 16 60 925</a></div>
-<div><span>E</span><a href="mailto:info@aazer.sa">info@aazer.sa</a></div>
-<div><span>X</span><a href="https://x.com/aazersa" dir="ltr">@aazersa</a></div>
+<div><span>M</span><a id="c_phone" href="https://wa.me/966531660925" dir="ltr">+966 53 16 60 925</a></div>
+<div><span>E</span><a id="c_mail" href="mailto:info@aazer.sa">info@aazer.sa</a></div>
+<div><span>X</span><a id="c_x" href="https://x.com/aazersa" dir="ltr">@aazersa</a></div>
 <div><span>W</span><a href="https://www.aazer.sa">www.aazer.sa</a></div>
 </div>
 </div>
@@ -367,11 +376,12 @@ input,select,textarea{font:300 16px var(--f);padding:12px 14px;border:1px solid 
     if (v('nm')) lines.push('الاسم: ' + v('nm'));
     if (v('org')) lines.push('الجهة: ' + v('org'));
     if (v('ms')) lines.push(v('ms'));
-    wa.href = 'https://wa.me/966531660925?text=' + encodeURIComponent(lines.join('\n'));
+    wa.href = 'https://wa.me/' + (window.AAZER_WA || '966531660925') + '?text=' + encodeURIComponent(lines.join('\n'));
   };
   f.addEventListener('input', build);
   f.addEventListener('change', build);
   f.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('aazer:settings', build);
   build();
 }
 </script>

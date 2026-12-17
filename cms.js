@@ -35,6 +35,32 @@
         .filter((o) => o.published !== false)
         .sort((a, b) => (a.sort || 0) - (b.sort || 0)));
 
+  // الإعدادات: بيانات التواصل والعناوين
+  fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/settings/site?key=' + encodeURIComponent(cfg.apiKey))
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      const o = {}; for (const k in d.fields || {}) o[k] = val(d.fields[k]);
+      document.querySelectorAll('[data-t]').forEach((el) => { const t = o['t_' + el.dataset.t]; if (typeof t === 'string' && t.trim()) el.textContent = t.trim(); });
+      const wa = String(o.wa || '').replace(/\D/g, '');
+      if (wa.length >= 9) {
+        window.AAZER_WA = wa;
+        const ph = document.getElementById('c_phone');
+        if (ph) { ph.href = 'https://wa.me/' + wa; ph.textContent = o.phone || ('+' + wa); }
+      }
+      const mail = String(o.email || '').trim();
+      if (/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(mail)) {
+        const m = document.getElementById('c_mail');
+        if (m) { m.href = 'mailto:' + mail; m.textContent = mail; }
+      }
+      const x = String(o.x || '').replace(/^@/, '');
+      if (/^[A-Za-z0-9_]{1,15}$/.test(x)) {
+        const a = document.getElementById('c_x');
+        if (a) { a.href = 'https://x.com/' + x; a.textContent = '@' + x; }
+      }
+      document.dispatchEvent(new Event('aazer:settings'));
+    }).catch(() => {});
+
+  const fmt = (d) => { if (!d) return ''; const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const soon = (text) => '<p style="grid-column:1/-1;text-align:center;color:#7A5A58;padding:24px 0">' + text + '</p>';
   const media = (r, ph) => {
     const id = ytId(r.video);
@@ -107,7 +133,6 @@
     const note = document.querySelector('.note');
     if (note) note.remove();
     if (!rows.length) { posts.innerHTML = soon('تُضاف الأخبار والمقالات قريباً'); if (chips) chips.remove(); return; }
-    const fmt = (d) => { if (!d) return ''; const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }); };
     posts.innerHTML = rows.map((r) => {
       const kind = r.kind === 'article' ? 'a' : 'n';
       const label = (kind === 'a' ? 'مقال' : 'خبر') + (r.date ? ' · ' + fmt(r.date) : '') + (r.author ? ' · ' + esc(r.author) : '');
@@ -122,6 +147,27 @@
         btns.forEach((x) => x.setAttribute('aria-pressed', x === b));
         posts.querySelectorAll('.card').forEach((k) => { k.hidden = !(b.dataset.c === 'all' || k.dataset.c === b.dataset.c); });
       }));
+    }
+  }).catch(() => {});
+
+  // مؤازرة
+  const mzCard = (r) => {
+    const href = 'article.html?c=muazara&id=' + encodeURIComponent(r._id);
+    const id = ytId(r.video);
+    const pic = { image: r.image || (id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : ''), video: '' };
+    return '<a href="' + href + '" style="display:block;color:inherit;text-decoration:none">' + media(pic, 'صورة') + '</a>' +
+      '<div class="bd"><small>' + (r.date ? fmt(r.date) : 'مؤازرة') + (id ? ' · فيديو' : '') + '</small><h3><a href="' + href + '">' + esc(r.title) + '</a></h3>' + (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + '</div>';
+  };
+  const mzHome = document.querySelector('[data-cms-home="muazara"]');
+  const mzPage = document.querySelector('[data-cms="muazara"]');
+  if (mzHome || mzPage) get('muazara').then((rows) => {
+    if (mzHome && rows.length) {
+      mzHome.innerHTML = rows.slice(0, 3).map((r) => '<article class="pjc">' + mzCard(r) + '</article>').join('');
+      const box = document.getElementById('mzList'); if (box) box.hidden = false;
+    }
+    if (mzPage) {
+      const note = document.querySelector('.note'); if (note) note.remove();
+      mzPage.innerHTML = rows.length ? rows.map((r) => '<article class="card">' + mzCard(r) + '</article>').join('') : soon('يُضاف محتوى مؤازرة قريباً');
     }
   }).catch(() => {});
 

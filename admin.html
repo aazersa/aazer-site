@@ -87,6 +87,9 @@ textarea{resize:vertical;min-height:96px}
 .pic .pv img{width:100%;height:100%;object-fit:cover}
 .switch{display:flex;align-items:center;gap:10px;font-weight:500}
 .switch input{width:22px;height:22px;accent-color:var(--brown)}
+fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px;margin:0 0 16px}
+legend{font-weight:500;color:var(--brown);padding:0 8px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:30;font-size:15px}
 </style>
 </head>
@@ -156,6 +159,25 @@ textarea{resize:vertical;min-height:96px}
 <p class="hint" style="margin:-6px 0 14px">علّم الأقسام اللي يقدر كل موظف يضيف ويعدل فيها. التغيير ينحفظ على طول.</p>
 <div class="uscroll"><table class="utable" id="utable"></table></div>
 </div>
+<div id="setPanel" class="hide">
+<div class="head"><h2 style="font-size:22px">الإعدادات</h2></div>
+<p class="hint" style="margin:-6px 0 14px">هذي الإعدادات تظهر لك أنت بس. أي خانة تخليها فاضية يرجع مكانها النص الأصلي.</p>
+<form id="setForm" class="setf" novalidate>
+<fieldset><legend>بيانات التواصل</legend>
+<div class="sgrid">
+<label>رقم الجوال والواتساب<input id="s_phone" type="tel" dir="ltr" placeholder="+966 53 16 60 925"><span class="hint">زر «إرسال عبر واتساب» يروح لهذا الرقم.</span></label>
+<label>الإيميل<input id="s_email" type="email" dir="ltr" placeholder="info@aazer.sa"></label>
+<label>حساب إكس (X)<input id="s_x" type="text" dir="ltr" placeholder="aazersa"><span class="hint">اسم الحساب بدون @</span></label>
+</div>
+</fieldset>
+<fieldset><legend>عناوين الأقسام</legend>
+<p class="hint" style="margin:0 0 10px">العنوان يتغير في القائمة وفي القسم نفسه.</p>
+<div class="sgrid" id="titlesBox"></div>
+</fieldset>
+<p id="sMsg" class="msg hide" role="alert"></p>
+<div style="display:flex;justify-content:flex-end"><button class="btn main" type="submit" id="sSave">حفظ الإعدادات</button></div>
+</form>
+</div>
 </main>
 </section>
 
@@ -166,7 +188,7 @@ textarea{resize:vertical;min-height:96px}
 <label>العنوان<textarea id="f_title" rows="2" required></textarea></label>
 <div id="g_icon"><p style="font-weight:500;margin:0 0 6px">الأيقونة</p><div class="icons" id="icons"></div></div>
 <label id="g_category">نوع المشروع<input id="f_category" type="text" list="cats" placeholder="مثال: التأثيث"><datalist id="cats"></datalist></label>
-<div id="g_kind" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><label>النوع<select id="f_kind"><option value="news">خبر</option><option value="article">مقال</option></select></label><label>التاريخ<input id="f_date" type="date"></label></div>
+<div id="g_meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><label id="g_kind">النوع<select id="f_kind"><option value="news">خبر</option><option value="article">مقال</option></select></label><label id="g_date">التاريخ<input id="f_date" type="date"></label></div>
 <label id="g_author">الكاتب (اختياري)<input id="f_author" type="text"></label>
 <label id="g_summary">الوصف المختصر<textarea id="f_summary" rows="3"></textarea><span class="hint">يظهر في البطاقة، سطر أو سطرين.</span></label>
 <label id="g_body">النص الكامل<textarea id="f_body" rows="10"></textarea><span class="hint">كل سطر جديد يصير فقرة في الموقع.</span></label>
@@ -276,9 +298,31 @@ textarea{resize:vertical;min-height:96px}
     services: { name: 'الخدمات', one: 'خدمة', fields: ['icon'] },
     projects: { name: 'المشاريع', one: 'مشروع', fields: ['category', 'summary', 'image', 'video'] },
     posts: { name: 'الأخبار والمقالات', one: 'خبر أو مقال', fields: ['kind', 'author', 'summary', 'body', 'image', 'video'] },
-    edu: { name: 'التثقيف', one: 'محتوى', fields: ['summary', 'image', 'video', 'link'] }
+    edu: { name: 'التثقيف', one: 'محتوى', fields: ['summary', 'image', 'video', 'link'] },
+    muazara: { name: 'مؤازرة', one: 'محتوى لمؤازرة', fields: ['date', 'summary', 'body', 'image', 'video'] }
   };
-  const PERMS = [['services', 'الخدمات'], ['projects', 'المشاريع'], ['posts', 'الأخبار والمقالات'], ['edu', 'التثقيف'], ['users', 'المستخدمين']];
+  const PERMS = [['services', 'الخدمات'], ['projects', 'المشاريع'], ['posts', 'الأخبار والمقالات'], ['edu', 'التثقيف'], ['muazara', 'مؤازرة'], ['users', 'المستخدمين']];
+  // العناوين اللي يقدر المالك يغيرها: [المفتاح، الوصف، النص الأصلي]
+  const TITLES = [
+    ['hero1', 'العنوان الرئيسي (الجزء الأول)', 'الذراع الإبداعية والمبتكرة'],
+    ['hero2', 'العنوان الرئيسي (الجزء الملوّن)', 'للحلول الاستشارية والخدمات التشغيلية'],
+    ['hero3', 'العنوان الرئيسي (الجزء الأخير)', 'لمشاريع الطفولة المبكرة'],
+    ['quote', 'العبارة في الشريط الملوّن', '“لأننا نؤمن بأن أطفالنا يستحقون الأفضل”'],
+    ['about', 'من نحن', 'من نحن'],
+    ['vision', 'رؤيتنا', 'رؤيتنا'],
+    ['mission', 'رسالتنا', 'رسالتنا'],
+    ['values', 'القيم', 'القيم'],
+    ['services', 'خدماتنا', 'خدماتنا'],
+    ['details', 'تفاصيل الخدمات', 'تفاصيل الخدمات الاستشارية'],
+    ['projects', 'مشاريعنا', 'مشاريعنا'],
+    ['orgs', 'المنظمات والجهات', 'المنظمات والجهات'],
+    ['news', 'الأخبار والمقالات', 'الأخبار والمقالات'],
+    ['edu', 'تثقيف', 'تثقيف'],
+    ['muazara', 'مؤازرة (في القائمة)', 'مؤازرة'],
+    ['muazara_title', 'عنوان قسم مؤازرة', 'صندوق (مؤازرة)'],
+    ['muazara_items', 'عنوان محتوى مؤازرة', 'محتوى مؤازرة'],
+    ['contact', 'تواصل معنا', 'تواصل معنا']
+  ];
   const ROLE = { owner: 'المالك', manager: 'مدير', staff: 'موظف' };
   const SEED = [
     ['تقديم الاستشارات في التوجه العام للمشروع والتخطيط الاستراتيجي', 'pulse'],
@@ -312,7 +356,7 @@ textarea{resize:vertical;min-height:96px}
       const ref = fs.collection('staff').doc(u.uid);
       let snap = await ref.get();
       if (!snap.exists && (u.email || '').toLowerCase() === OWNER_EMAIL) {
-        await ref.set({ name: 'المالك', email: u.email, role: 'owner', active: true, mustChange: false, perms: { services: true, projects: true, posts: true, edu: true, users: true } });
+        await ref.set({ name: 'المالك', email: u.email, role: 'owner', active: true, mustChange: false, perms: { services: true, projects: true, posts: true, edu: true, muazara: true, users: true } });
         snap = await ref.get();
       }
       if (!snap.exists || snap.data().active === false) { screen('denied'); return; }
@@ -356,6 +400,7 @@ textarea{resize:vertical;min-height:96px}
     $('who').textContent = (me.name || '') + ' · ' + (ROLE[me.role] || '');
     const tabs = Object.keys(T).filter(can).map((k) => [k, T[k].name]);
     if (can('users')) tabs.push(['users', 'المستخدمين']);
+    if (isOwner()) tabs.push(['settings', 'الإعدادات']);
     if (!tabs.length) { screen('denied'); return; }
     $('tabs').innerHTML = tabs.map(([k, n], i) => '<button role="tab" data-t="' + k + '" aria-selected="' + (i === 0) + '">' + esc(n) + '</button>').join('');
     pick(tabs[0][0]);
@@ -364,8 +409,8 @@ textarea{resize:vertical;min-height:96px}
   function pick(t) {
     tab = t;
     $('tabs').querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-selected', x.dataset.t === t));
-    show($('contentPanel'), t !== 'users'); show($('usersPanel'), t === 'users');
-    if (t === 'users') loadUsers(); else { $('secTitle').textContent = T[t].name; load(); }
+    show($('contentPanel'), !!T[t]); show($('usersPanel'), t === 'users'); show($('setPanel'), t === 'settings');
+    if (t === 'users') loadUsers(); else if (t === 'settings') loadSettings(); else { $('secTitle').textContent = T[t].name; load(); }
   }
 
   // المحتوى
@@ -464,7 +509,7 @@ textarea{resize:vertical;min-height:96px}
     setPv(r ? r.image || '' : '');
     show($('g_icon'), f.includes('icon')); show($('g_category'), f.includes('category'));
     show($('g_summary'), f.includes('summary')); show($('g_link'), f.includes('link'));
-    show($('g_kind'), f.includes('kind')); show($('g_author'), f.includes('author')); show($('g_body'), f.includes('body'));
+    show($('g_meta'), f.includes('kind') || f.includes('date')); show($('g_date'), f.includes('kind') || f.includes('date')); show($('g_kind'), f.includes('kind')); show($('g_author'), f.includes('author')); show($('g_body'), f.includes('body'));
     show($('g_video'), f.includes('video')); show($('g_image'), f.includes('image'));
     $('cats').innerHTML = [...new Set(rows.map((x) => x.category).filter(Boolean))].map((c) => '<option value="' + esc(c) + '">').join('');
     show($('fMsg'), false); show($('sheet'), true); $('f_title').focus();
@@ -498,13 +543,14 @@ textarea{resize:vertical;min-height:96px}
       if (f.includes('summary')) rec.summary = $('f_summary').value.trim();
       if (f.includes('link')) rec.link = link;
       if (f.includes('video')) rec.video = video;
-      if (f.includes('kind')) { rec.kind = $('f_kind').value; rec.date = $('f_date').value; }
+      if (f.includes('kind')) rec.kind = $('f_kind').value;
+      if (f.includes('kind') || f.includes('date')) rec.date = $('f_date').value;
       if (f.includes('author')) rec.author = $('f_author').value.trim();
       if (f.includes('body')) rec.body = $('f_body').value.trim();
       if (f.includes('image')) { if (newImage) rec.image = newImage; else if (removePic) rec.image = ''; }
       if (editing) await fs.collection(tab).doc(editing.id).update(rec);
       else {
-        rec.sort = tab === 'posts'
+        rec.sort = (tab === 'posts' || tab === 'muazara')
           ? (rows.length ? Math.min(...rows.map((r) => r.sort || 0)) - 1 : 1)
           : (rows.length ? Math.max(...rows.map((r) => r.sort || 0)) + 1 : 1);
         await fs.collection(tab).add(rec);
@@ -640,6 +686,33 @@ textarea{resize:vertical;min-height:96px}
     } catch (err) {
       aMsg(err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') ? 'كلمة المرور الحالية غلط.' : err && err.code === 'auth/email-already-in-use' ? 'هذا الإيميل مستخدم.' : 'ما انرسل الرابط، جرب مرة ثانية.');
     } finally { $('aMailBtn').disabled = false; }
+  });
+
+  // الإعدادات (للمالك فقط)
+  $('titlesBox').innerHTML = TITLES.map(([k, n, d]) => '<label>' + esc(n) + '<input id="t_' + k + '" type="text" placeholder="' + esc(d) + '"></label>').join('');
+  async function loadSettings() {
+    show($('sMsg'), false);
+    try {
+      const snap = await fs.collection('settings').doc('site').get();
+      const d = snap.exists ? snap.data() : {};
+      $('s_phone').value = d.phone || ''; $('s_email').value = d.email || ''; $('s_x').value = d.x || '';
+      TITLES.forEach(([k]) => { $('t_' + k).value = d['t_' + k] || ''; });
+    } catch (err) { const m = $('sMsg'); m.textContent = 'ما قدرنا نجيب الإعدادات. حدّث الصفحة.'; m.classList.remove('ok'); show(m, true); }
+  }
+  const waNum = (p) => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('05')) d = '966' + d.slice(1); else if (/^5\d{8}$/.test(d)) d = '966' + d; return d; };
+  $('setForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('sMsg'); show(m, false);
+    const phone = $('s_phone').value.trim(), email = $('s_email').value.trim(), x = $('s_x').value.trim().replace(/^@/, '');
+    if (phone && waNum(phone).length < 9) { m.textContent = 'رقم الجوال مو صحيح.'; m.classList.remove('ok'); show(m, true); return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'الإيميل مو صحيح.'; m.classList.remove('ok'); show(m, true); return; }
+    if (x && !/^[A-Za-z0-9_]{1,15}$/.test(x)) { m.textContent = 'اسم حساب إكس لازم يكون حروف إنجليزية وأرقام بس.'; m.classList.remove('ok'); show(m, true); return; }
+    const rec = { phone, wa: phone ? waNum(phone) : '', email, x };
+    TITLES.forEach(([k]) => { rec['t_' + k] = $('t_' + k).value.trim(); });
+    $('sSave').disabled = true;
+    try { await fs.collection('settings').doc('site').set(rec); toast('انحفظت الإعدادات'); }
+    catch (err) { m.textContent = err && err.code === 'permission-denied' ? 'ما عندك صلاحية تغيّر الإعدادات.' : 'ما انحفظت، جرب مرة ثانية.'; m.classList.remove('ok'); show(m, true); }
+    finally { $('sSave').disabled = false; }
   });
 
   // إغلاق النوافذ
